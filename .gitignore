@@ -3,7 +3,6 @@ node_modules/
 dist/
 .nitro/
 .tanstack/
-src/routeTree.gen.ts
 .env*.local
 
 # tsc incremental cache: a local build artifact, rewritten by any typecheck
