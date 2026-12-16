@@ -1,3 +1,4 @@
+import { jsonLdScript } from "@omnidotdev/providers/seo";
 import "@omnidotdev/garden/styles.css";
 
 import { TanStackDevtools } from "@tanstack/react-devtools";
@@ -57,16 +58,13 @@ export const Route = createRootRouteWithContext<{
       { rel: "canonical", href: SITE_URL },
     ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Garden",
-          url: SITE_URL,
-          description: "Visualize your product, service, and other ecosystems.",
-        }),
-      },
+      jsonLdScript({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Garden",
+        url: SITE_URL,
+        description: "Visualize your product, service, and other ecosystems.",
+      }),
     ],
   }),
   component: RootComponent,
